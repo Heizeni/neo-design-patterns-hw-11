@@ -1,6 +1,8 @@
 import { SystemErrorRecord } from "../../models/DataRecord";
 import * as fs from "fs/promises";
 
+const OUTPUT_DIR = "output";
+
 export class ErrorLogWriter {
   private lines: string[] = [];
 
@@ -10,6 +12,6 @@ export class ErrorLogWriter {
 
   async finalize() {
     const output = this.lines.join("\n") + "\n";
-    await fs.writeFile("output/errors.jsonl", output, { encoding: "utf-8" });
+    await fs.writeFile(`${OUTPUT_DIR}/errors.jsonl`, output, "utf-8");
   }
 }
